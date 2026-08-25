@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap');
+
+body {
+  background: #0B0908;
+  color: #F3EEE3;
+}
+
+::selection { background: #E8A33D; color: #0B0908; }
+
+.hairline { border-color: #2C241B; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .5s cubic-bezier(.16,.8,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }

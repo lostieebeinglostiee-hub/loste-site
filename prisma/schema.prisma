@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Artist {
+  id           String     @id @default(cuid())
+  slug         String     @unique
+  name         String
+  bio          String?    @db.Text
+  passwordHash String
+  createdAt    DateTime   @default(now())
+  songs        Song[]
+  playlists    Playlist[]
+}
+
+model Song {
+  id         String    @id @default(cuid())
+  title      String
+  lyrics     String    @db.Text // newline-separated lines
+  audioUrl   String
+  coverSeed  String
+  duration   Float     @default(0)
+  createdAt  DateTime  @default(now())
+  artistId   String
+  artist     Artist    @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  likeCount  Int       @default(0)
+  comments   Comment[]
+  playlists  PlaylistSong[]
+
+  @@index([artistId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  songId    String
+  song      Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+  authorName String
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([songId])
+}
+
+model Playlist {
+  id        String         @id @default(cuid())
+  title     String
+  ownerId   String
+  owner     Artist         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now())
+  songs     PlaylistSong[]
+
+  @@index([ownerId])
+}
+
+model PlaylistSong {
+  playlistId String
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  songId     String
+  song       Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+  addedAt    DateTime @default(now())
+
+  @@id([playlistId, songId])
+}
