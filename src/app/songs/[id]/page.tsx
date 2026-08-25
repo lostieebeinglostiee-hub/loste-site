@@ -40,7 +40,13 @@ export default async function SongPage({ params }: { params: { id: string } }) {
         </div>
       )}
 
-      <CommentSection songId={song.id} initialComments={song.comments} />
+       <CommentSection
+  songId={song.id}
+  initialComments={song.comments.map((comment) => ({
+    ...comment,
+    createdAt: comment.createdAt.toISOString(),
+  }))}
+/>
     </section>
   );
 }
